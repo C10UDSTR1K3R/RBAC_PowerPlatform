@@ -1,0 +1,16 @@
+Azure AD App Registration (PowerPlatform-RBAC) - quick runbook
+
+1. Sign in to Azure Portal -> Entra ID -> App registrations -> New registration.
+2. Name: PowerPlatform-RBAC
+3. Redirect URI: For Power Automate custom connector use: https://global.consent.azure-apim.net/redirect
+   For SPAs use your app URL (https://yourtenant.powerappsportals.com or app URL)
+4. Under Authentication, enable Accounts in this organizational directory only (single-tenant) or multitenant as required.
+5. Certificates & secrets -> New client secret -> copy value and store in Key Vault.
+6. API permissions -> Add Microsoft Graph permissions (Application or Delegated as needed):
+   - Group.ReadWrite.All (Application permission for provisioning groups)
+   - User.Read.All
+   - Directory.Read.All
+   - AccessReview.ReadWrite.All
+   Grant admin consent.
+7. (Optional) Create an Azure AD app role if you want tokens to include app roles for admin permissions.
+8. Use client credentials flow in Power Automate HTTP action by obtaining a token with the client id/secret and calling Graph.

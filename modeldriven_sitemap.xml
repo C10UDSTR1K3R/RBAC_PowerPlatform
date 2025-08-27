@@ -1,0 +1,20 @@
+<SiteMap>
+  <Area Id="RBACAdmin" Title="RBAC Admin">
+    <Group Id="RoleManagement" Title="Role Management">
+      <SubArea Id="Roles" Entity="rbac_Role" />
+      <SubArea Id="Permissions" Entity="rbac_Permission" />
+    </Group>
+    <Group Id="UserManagement" Title="User Management">
+      <SubArea Id="Users" Entity="rbac_User" />
+      <SubArea Id="UserRoles" Entity="rbac_UserRole" />
+    </Group>
+    <Group Id="Requests" Title="Requests">
+      <SubArea Id="AccessRequestsPending" Entity="rbac_AccessRequest" View="Pending" />
+      <SubArea Id="AccessRequestsAll" Entity="rbac_AccessRequest" View="All" />
+    </Group>
+    <Group Id="Governance" Title="Governance">
+      <SubArea Id="AccessReviews" Entity="rbac_AccessReview" />
+      <SubArea Id="AuditLogs" Entity="rbac_AuditLog" />
+    </Group>
+  </Area>
+</SiteMap>

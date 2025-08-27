@@ -1,0 +1,288 @@
+{
+  "tables": [
+    {
+      "name": "rbac_Role",
+      "columns": [
+        {
+          "name": "rbac_RoleId",
+          "type": "Guid",
+          "required": true
+        },
+        {
+          "name": "Name",
+          "type": "String",
+          "maxLength": 100,
+          "required": true
+        },
+        {
+          "name": "Description",
+          "type": "MultilineText",
+          "required": false
+        },
+        {
+          "name": "IsSystem",
+          "type": "Boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "rbac_Permission",
+      "columns": [
+        {
+          "name": "rbac_PermissionId",
+          "type": "Guid",
+          "required": true
+        },
+        {
+          "name": "Name",
+          "type": "String",
+          "maxLength": 100,
+          "required": true
+        },
+        {
+          "name": "Resource",
+          "type": "String",
+          "maxLength": 100,
+          "required": false
+        },
+        {
+          "name": "Action",
+          "type": "String",
+          "maxLength": 50,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "rbac_RolePermission",
+      "columns": [
+        {
+          "name": "rbac_RolePermissionId",
+          "type": "Guid",
+          "required": true
+        },
+        {
+          "name": "Role",
+          "type": "Lookup",
+          "reference": "rbac_Role",
+          "required": true
+        },
+        {
+          "name": "Permission",
+          "type": "Lookup",
+          "reference": "rbac_Permission",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rbac_User",
+      "columns": [
+        {
+          "name": "rbac_UserId",
+          "type": "Guid",
+          "required": true
+        },
+        {
+          "name": "AzureAD_ObjectId",
+          "type": "String",
+          "maxLength": 50,
+          "required": true
+        },
+        {
+          "name": "DisplayName",
+          "type": "String",
+          "maxLength": 150,
+          "required": false
+        },
+        {
+          "name": "Email",
+          "type": "Email",
+          "required": false
+        },
+        {
+          "name": "Department",
+          "type": "String",
+          "maxLength": 100,
+          "required": false
+        },
+        {
+          "name": "ManagerId",
+          "type": "String",
+          "maxLength": 50,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "rbac_UserRole",
+      "columns": [
+        {
+          "name": "rbac_UserRoleId",
+          "type": "Guid",
+          "required": true
+        },
+        {
+          "name": "User",
+          "type": "Lookup",
+          "reference": "rbac_User",
+          "required": true
+        },
+        {
+          "name": "Role",
+          "type": "Lookup",
+          "reference": "rbac_Role",
+          "required": true
+        },
+        {
+          "name": "AssignedAt",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "name": "Source",
+          "type": "Choice",
+          "choices": [
+            "Manual",
+            "Workflow",
+            "Recertification"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "rbac_AccessRequest",
+      "columns": [
+        {
+          "name": "rbac_AccessRequestId",
+          "type": "Guid",
+          "required": true
+        },
+        {
+          "name": "Requester",
+          "type": "Lookup",
+          "reference": "rbac_User",
+          "required": true
+        },
+        {
+          "name": "RequestedRole",
+          "type": "Lookup",
+          "reference": "rbac_Role",
+          "required": true
+        },
+        {
+          "name": "Reason",
+          "type": "MultilineText",
+          "required": false
+        },
+        {
+          "name": "Status",
+          "type": "Choice",
+          "choices": [
+            "Pending",
+            "Approved",
+            "Rejected",
+            "Provisioned"
+          ],
+          "required": true
+        },
+        {
+          "name": "Approver",
+          "type": "Lookup",
+          "reference": "rbac_User",
+          "required": false
+        },
+        {
+          "name": "CreatedAt",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "name": "UpdatedAt",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "rbac_AuditLog",
+      "columns": [
+        {
+          "name": "rbac_AuditLogId",
+          "type": "Guid",
+          "required": true
+        },
+        {
+          "name": "Actor",
+          "type": "Lookup",
+          "reference": "rbac_User",
+          "required": false
+        },
+        {
+          "name": "ActionType",
+          "type": "String",
+          "maxLength": 50,
+          "required": true
+        },
+        {
+          "name": "Target",
+          "type": "String",
+          "maxLength": 150,
+          "required": false
+        },
+        {
+          "name": "Details",
+          "type": "MultilineText",
+          "required": false
+        },
+        {
+          "name": "Timestamp",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "name": "CorrelationId",
+          "type": "String",
+          "maxLength": 50,
+          "required": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "rbac_Role",
+      "to": "rbac_UserRole",
+      "type": "1:N"
+    },
+    {
+      "from": "rbac_User",
+      "to": "rbac_UserRole",
+      "type": "1:N"
+    },
+    {
+      "from": "rbac_Role",
+      "to": "rbac_RolePermission",
+      "type": "1:N"
+    },
+    {
+      "from": "rbac_Permission",
+      "to": "rbac_RolePermission",
+      "type": "1:N"
+    },
+    {
+      "from": "rbac_User",
+      "to": "rbac_AccessRequest",
+      "type": "1:N",
+      "note": "Requester/Approver"
+    },
+    {
+      "from": "rbac_User",
+      "to": "rbac_AuditLog",
+      "type": "1:N",
+      "note": "Actor"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "app_name": "RBAC_SelfService_Canvas_Sample",
+  "screens": [
+    {
+      "name": "Home",
+      "description": "Shows current roles assigned to current user (gallery bound to rbac_UserRole filtered by current user's AzureAD_ObjectId)"
+    },
+    {
+      "name": "RequestAccess",
+      "description": "Dropdown of available roles, text input for reason, submit button that creates rbac_AccessRequest row."
+    },
+    {
+      "name": "MyRequests",
+      "description": "Gallery listing access requests created by current user."
+    },
+    {
+      "name": "Recertification",
+      "description": "If reviewer, shows pending recertification tasks."
+    }
+  ],
+  "power_fx_samples": {
+    "submit_request": "Patch(\n    'rbac_AccessRequest',\n    Defaults('rbac_AccessRequest'),\n    {\n        Requester: LookUp('rbac_User', AzureAD_ObjectId = User().Email),\n        RequestedRole: drpRole.Selected,\n        Reason: txtReason.Text,\n        Status: \"Pending\",\n        CreatedAt: Now()\n    }\n);\nNotify(\"Request submitted!\", NotificationType.Success)"
+  }
+}

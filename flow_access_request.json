@@ -1,0 +1,32 @@
+{
+  "name": "AccessRequest_Approval_Provision",
+  "trigger": "When a row is added to rbac_AccessRequest (Dataverse)",
+  "steps": [
+    {
+      "name": "Get_Requester",
+      "type": "Dataverse_GetRow",
+      "details": "Get requester and requestedRole from row"
+    },
+    {
+      "name": "Get_Manager",
+      "type": "Office365Users_GetManager",
+      "details": "Determine approver; fallback to role owner"
+    },
+    {
+      "name": "Start_Approval",
+      "type": "Approvals_StartApproval",
+      "details": "Start approval with Approver; include reason and link to request"
+    },
+    {
+      "name": "If_Approved",
+      "type": "Condition",
+      "details": "On approve -> Update AccessRequest status to Approved; Call Graph to add user to group; Create rbac_UserRole row; Create rbac_AuditLog row"
+    },
+    {
+      "name": "If_Rejected",
+      "type": "ConditionElse",
+      "details": "Update status to Rejected; Create rbac_AuditLog row"
+    }
+  ],
+  "note": "This JSON is a simplified, human-readable representation of the flow. For production use export from Power Automate or build using the Designer."
+}

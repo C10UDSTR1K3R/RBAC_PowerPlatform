@@ -1,0 +1,22 @@
+{
+  "name": "Recertification_Scheduled_Review",
+  "trigger": "Recurrence (e.g., every 90 days)",
+  "steps": [
+    {
+      "name": "List_UserRoles",
+      "type": "Dataverse_ListRows",
+      "details": "List active rbac_UserRole rows"
+    },
+    {
+      "name": "ForEach_UserRole",
+      "type": "Loop",
+      "details": "Start approval for role owner/manager for each assignment"
+    },
+    {
+      "name": "On_Reject",
+      "type": "Action",
+      "details": "Remove user from group via Graph; Delete rbac_UserRole; Create audit log"
+    }
+  ],
+  "note": "Consider batching or delegating to Azure Function for scale."
+}

@@ -1,0 +1,5 @@
+Power BI integration:
+
+- Use Power BI Desktop -> Get Data -> Dataverse connector -> point to your environment and select rbac_* tables.
+- Suggested pages: Overview, Requests, Audit, Access Reviews.
+- If you want, I can generate a sample PBIX with static demo data next.
